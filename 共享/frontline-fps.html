@@ -149,6 +149,16 @@
       padding: 6px 8px; border: 1px solid rgba(230,220,196,.2);
       background: rgba(18,20,17,.72); color: #ddd2bc; font-family: inherit; font-size: 11px;
     }
+    #game-switcher {
+      position: fixed; right: 26px; top: 166px; z-index: 7;
+      display: flex; gap: 8px; pointer-events: auto;
+    }
+    #game-switcher a {
+      padding: 7px 10px; border: 1px solid rgba(230,220,196,.28);
+      background: rgba(18,20,17,.82); color: #e8dfcd; font-size: 11px;
+      text-decoration: none; letter-spacing: .04em;
+    }
+    #game-switcher a:hover { background: rgba(75,67,48,.9); }
     @media (max-width: 650px) {
       header { padding: 16px; }
       .chapter { max-width: 48vw; font-size: 9px; }
@@ -165,12 +175,17 @@
       #subtitle { bottom: 112px; width: 90vw; font-size: 12px; }
       #help { left: 16px; bottom: 15px; max-width: 90vw; font-size: 9px; }
       #quality { top: 76px; right: 16px; }
+      #game-switcher { top: 150px; right: 16px; }
     }
   </style>
 </head>
 <body>
   <canvas id="view" aria-label="第一人称山地战场地形"></canvas>
   <div class="shade"></div>
+  <nav id="game-switcher" aria-label="游戏切换">
+    <a href="/">1 · 靶场</a>
+    <a href="/game/">2 · 抗战前线</a>
+  </nav>
   <div id="screen-flash" aria-hidden="true"></div>
   <header>
     <div>
@@ -2451,6 +2466,14 @@
         }
         keys.add(event.code);
         if (event.repeat) return;
+        if (event.code === "Digit1" || event.code === "Numpad1") {
+          window.location.assign("/");
+          return;
+        }
+        if (event.code === "Digit2" || event.code === "Numpad2") {
+          window.location.assign("/game/");
+          return;
+        }
         if (event.code === "Space") {
           if (player.jumpHeight <= 0 && player.jumpVelocity <= 0) {
             player.jumpVelocity = 5.4;
